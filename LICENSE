@@ -1,0 +1,101 @@
+Roblox Shorts Engine — Custom License (version 4.1)
+=====================================================
+
+This license applies to the **Roblox Shorts Engine** described in the
+README: the story-writing method, the scene API, and the code in the
+`roblox-shorts/` skill and its `template/` folder (engine source, tools,
+and configuration that are authored by the engine's creator). It does NOT
+apply to third-party components, which carry their own licenses — see
+THIRD_PARTY_NOTICES.md.
+
+Original creator and maintainer: **Bibek Debnath**
+
+-------------------------------------------------------
+1. Original authorship and attribution
+-------------------------------------------------------
+The engine's original code, documentation, and know-how are the work of
+Bibek Debnath, who is the original creator and maintainer. Any copy,
+derivative, or redistribution of the engine MUST preserve:
+  - this copyright line:
+        Copyright (c) Bibek Debnath — original creator of the
+        Roblox Shorts Engine.
+  - this license, and
+  - attribution crediting Bibek Debnath as the original creator.
+
+You may not falsely claim original authorship of the engine, remove that
+attribution, or present the engine (or a modification of it) as
+someone else's original work.
+
+-------------------------------------------------------
+2. Permitted use (what you may do)
+-------------------------------------------------------
+Anyone may, at no charge:
+  (a) download and use the engine,
+  (b) modify the engine,
+  (c) redistribute the engine or a modified version of it,
+  (d) create videos and other content with the engine (see §4).
+
+These rights are granted in perpetuity and without a field-of-use limit.
+
+-------------------------------------------------------
+3. Redistribution rules
+-------------------------------------------------------
+Redistribution of the original or modified engine is permitted ONLY on
+these conditions:
+  - it must remain FREE. Nobody may sell the engine, charge for a copy,
+    or charge for redistribution of the engine itself or a modification
+    of it. A modification may never be sold to a recipient.
+  - you must include this license and the original copyright and
+    attribution notices (§1),
+  - you must not remove or obscure those notices.
+
+The "free redistribution" rule means a downstream recipient can never be
+required to pay to obtain a copy of the engine. (The same does not
+constrain charging for *separate* services built around the engine, such
+as hosting, support, or finished content — see §4.)
+
+-------------------------------------------------------
+4. Content made with the engine (your rights)
+-------------------------------------------------------
+Videos and other content you create using the engine are YOURS. You hold
+full rights to the content you author (your story, cast, voice acting,
+editing, and the final rendered files). You may use that content
+commercially WITHOUT RESTRICTION, including monetized YouTube videos,
+sponsorships, advertising, and paid client work.
+
+The engine imposes NO claim, fee, watermark, or attribution on the
+content you produce, and does not require you to credit the engine in
+your videos. (Attribution duties on *third-party assets* you embed into
+your content are governed by their own licenses in THIRD_PARTY_NOTICES.md,
+which the engine's usage already keeps within those licenses.)
+
+-------------------------------------------------------
+5. Third-party components are not part of this license
+-------------------------------------------------------
+Third-party assets and dependencies that ship with or are fetched by the
+engine — including Mr omi's MIT-licensed audio assets and audio scripts,
+fonts, textures, 3D models, and Node dependencies — are owned by their
+respective creators and remain governed by THEIR licenses, reproduced in
+THIRD_PARTY_NOTICES.md.
+
+This license does not transfer ownership of those third-party components
+to you or to the engine's creator, and you may not overwrite, replace,
+or remove a third-party copyright notice or license. Preserve every
+third-party license and notice exactly as it ships.
+
+-------------------------------------------------------
+6. Limitation of liability
+-------------------------------------------------------
+THE ENGINE AND ALL COMPONENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT ARE THE AUTHORS, THE ORIGINAL
+CREATOR, OR THIRD-PARTY COMPONENT OWNERS LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY ARISING FROM USE OF THE ENGINE OR CONTENT MADE WITH IT.
+
+-------------------------------------------------------
+Summary of the three tiers
+-------------------------------------------------------
+  - ENGINE: free to use, modify, and redistribute; redistribution must
+    stay free; keep attribution to Bibek Debnath.
+  - THIRD-PARTY COMPONENTS: governed by their own licenses (see
+    THIRD_PARTY_NOTICES.md); never claim ownership of them.
+  - YOUR CONTENT: yours, usable commercially without restriction.
