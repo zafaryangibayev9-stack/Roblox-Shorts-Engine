@@ -67,7 +67,11 @@ export function checkRepeat(story, built, models, root) {
   for (const h of recent.slice(-2)) if (open && h.open && h.open.build === open.build && (h.open.theme ?? null) === (open.theme ?? null)) errors.push(`opens in the same place as "${h.title}" (${label(open)}): open somewhere else, or in another theme`)
   const last = recent[recent.length - 1], a = new Set(models), b = new Set(last.models ?? []), both = [...a].filter((x) => b.has(x)).length, any = new Set([...a, ...b]).size
   if (a.size >= 4 && any && both / any >= 0.6) errors.push(`${Math.round((100 * both) / any)}% of the models are the same as "${last.title}": pick other kits or models`)
-  if (story.repeat && errors.length) return { errors: [], notes: errors.map((e) => `allowed (repeat: ${story.repeat}): ${e}`) }
+  if (story.repeat && errors.length) {
+    const strict = errors.filter((e) => e.includes('already been used') || e.includes('duplicates a story') || e.includes('story bank could not be loaded'))
+    const allowedPlaces = errors.filter((e) => !strict.includes(e))
+    return { errors: strict, notes: allowedPlaces.map((e) => `allowed (repeat: ${story.repeat}): ${e}`) }
+  }
   return { errors, notes }
 }
 
