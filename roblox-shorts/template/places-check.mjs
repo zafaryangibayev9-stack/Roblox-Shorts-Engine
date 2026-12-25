@@ -44,10 +44,11 @@ const isExample = (story) => story.example && (story.beats ?? []).every((b) => b
 export function checkRepeat(story, built, models, root) {
   const errors = [], notes = []
   if (isExample(story)) return { errors, notes: ['the shipped example: history not checked'] }
-  const recent = readHistory().slice(-8)
-  if (!recent.length) return { errors, notes: ['first video in the history'] }
+  const history = readHistory()
+  const recent = history.slice(-8)
+  if (!history.length) return { errors, notes: ['first video in the history'] }
   const key = storyKey(story)
-  for (const h of recent) if (h.storyKey === key || normalizeStoryText(h.title) === normalizeStoryText(story.title)) errors.push(`story "${story.title}" has already been used: write a new story with different beats`)
+  for (const h of history) if (h.storyKey === key || normalizeStoryText(h.title) === normalizeStoryText(story.title)) errors.push(`story "${story.title}" has already been used: write a new story with different beats`)
   for (const p of built) for (const h of recent) if (h.places?.some((q) => q.build === p.build && (q.theme ?? null) === (p.theme ?? null) && q.seed === p.seed)) errors.push(`${label(p)} is the same place, theme and seed as "${h.title}": change the seed, the theme or the place`)
   const first = (s, b) => { const p = (s.places ?? [])[0]; return p ? b.find((x) => x.build === p.build) ?? { build: p.build } : b[0] }
   const open = first(story, built)
@@ -63,7 +64,7 @@ export function addHistory(story, built, models, root) {
   const all = readHistory()
   const first = (story.places ?? [])[0], open = first ? built.find((x) => x.build === first.build) ?? { build: first.build } : built[0]
   all.push({ at: new Date().toISOString(), title: story.title ?? path.basename(root), storyKey: storyKey(story), project: root, open: open ? { build: open.build, theme: open.theme ?? null, seed: open.seed ?? null } : null, places: built.map((p) => ({ build: p.build, theme: p.theme ?? null, seed: p.seed ?? null })), models })
-  fs.mkdirSync(path.dirname(HISTORY), { recursive: true }); fs.writeFileSync(HISTORY, JSON.stringify(all.slice(-50), null, 1))
+  fs.mkdirSync(path.dirname(HISTORY), { recursive: true }); fs.writeFileSync(HISTORY, JSON.stringify(all, null, 1))
 }
 
 export function printHistory() {
