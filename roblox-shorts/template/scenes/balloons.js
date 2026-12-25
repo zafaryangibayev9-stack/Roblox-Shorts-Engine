@@ -80,15 +80,15 @@ export default {
         show(k2, 197.7, 0.2, 5.6, 180, 'oh'); k2.pose({ head: [-28, 0, 0] }); show(k3, 202.3, 0.2, 5.6, 180, 'oh'); k3.pose({ head: [-28, 0, 0] })
         if (n === 2) cam([200.5, 2.4, 19], [200, 8.6, -3], 54); else { k2.root.rotation.y = D(-20); k3.root.rotation.y = D(20); k2.pose({ head: [-28, 0, 0], armR: [160, 10] }); k3.pose({ head: [-28, 0, 0], armL: [150 + Math.sin(t * 10) * 12, 10] }); pop(k2); pop(k3); cam([200, 4.6, 12.6], [200, 4.4, 5.6], 40, 7) } }
     } else if (k === 4) { // So nobody here laughs.
-      const n = cut('laughs'), wz = -6 + raw * 3.6; show(man, -2.3, 0, wz, 0, 'neutral'); show(teacher, 0.2, 0, wz - 3.4, 0, 'neutral'); show(k3, 2.5, 0, wz, 0, 'neutral'); man.walk(t * 9); teacher.walk(t * 9 + 2); k3.walk(t * 9 + 4)
-      if (n === 0) cam([0.2, 3.0, 13], [0.2, 4.6, wz * 0.5], 46); else cam([0.6, 5.1, wz + 4.2], [0.2, 5.0, wz - 3.4], 40, 7.8)
+      const n = cut('laughs'), wz = -6 + raw * 3.6; show(man, -5.5, 0, wz, 0, 'neutral'); show(teacher, 0.2, 0, wz - 3.4, 0, 'neutral'); show(k3, 5.5, 0, wz, 0, 'neutral'); man.walk(t * 9); teacher.walk(t * 9 + 2); k3.walk(t * 9 + 4)
+      if (n === 0) cam([0.2, 3.5, 17], [0.2, 4.6, wz * 0.5], 58); else cam([0.6, 5.1, wz + 5.2], [0.2, 5.0, wz - 3.4], 54, 8.8)
     } else if (k === 5) { // The cinema only shows documentaries.
       const n = cut('documentaries')
       if (n === 0) { show(k2, -204.6, 0.2, 5, 180); show(man, -200, 0.2, 5, 180); show(k3, -195.4, 0.2, 5, 180); cam([-200, 6.2, 17], [-200, 7.4, -11], 52) }
       else { show(k2, -204.6, 0.2, 5, 0, 'sleep'); k2.pose({ head: [10 + Math.abs(Math.sin(t * 2.2)) * 26, 0, 10] }); man.pose({ head: [0, Math.sin(t * 1.6) * 30, 0] }); k3.setFace('oh'); k3.pose({ armR: [150, 8], armL: [150, 8], head: [-14, 0, 0] }); show(man, -200, 0.2, 5, 0, 'frown'); show(k3, -195.4, 0.2, 5, 0, 'neutral'); cam([-200.6, 4.6, 12.4], [-200, 4.5, 5], 44, 7.4) }
     } else if (k === 6) { // Every classroom has a net.
       const n = cut('net'); show(k2, 197.7, 0.2, 5.6, 0, 'neutral'); show(k3, 202.3, 0.2, 5.6, 0, 'frown'); k2.pose({ head: [-24, 0, 0], armR: [150, 12] }); k3.pose({ head: [-24 * cl(1 - raw), -40 * cl(raw), 0] }); pop(k2)
-      if (n === 0) cam([200, 4.2, 15 - u], [200, 4.4, 5.6], 46); else cam([200, 2.6, 15], [200, 8 + u * 5, -2], 56)
+      if (n === 0) d.camFree([200, 5.8, 18 - u], [200, 4.4, 5.6], 60); else d.camFree([200, 4.0, 17], [200, 8 + u * 5, -2], 62)
     } else if (k === 7) { // And me? I'm the most serious kid in school.
       const n = cut("im"); show(kid, 0, 0, 0, n ? 8 : 40, 'neutral'); talk(kid); if (!n) kid.pose({ head: [0, -38 * cl(1 - u / 0.3), 0] })
       if (n === 0) { extras(); cam([-1.1, 4.75, 6.6], [0.1, 4.6, 0], 38, 6.8) } else cam([1.6, 2.6, 7.4 - u * 0.4], [0.1, 4.3, 0], 46, 7.6)
