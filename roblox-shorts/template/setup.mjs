@@ -32,7 +32,7 @@ try { say(true, `ffmpeg: ${await ffmpegPath() === 'ffmpeg' ? 'the one on this co
 
 // the browser: launch it once; if its download was skipped, fetch it
 const puppeteer = (await import('puppeteer')).default
-async function launches() { try { const b = await puppeteer.launch({ headless: true }); await b.close(); return true } catch { return false } }
+async function launches() { try { const b = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] }); await b.close(); return true } catch { return false } }
 if (!(await launches())) {
   console.log('Downloading the rendering browser...')
   spawnSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['puppeteer', 'browsers', 'install', 'chrome'], { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' })
