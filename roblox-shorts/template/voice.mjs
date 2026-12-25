@@ -85,7 +85,8 @@ async function freeTts(text, voice, speed = 1) {
   try { mod = await import('msedge-tts') } catch { die('NOT_SET_UP: run node setup.mjs') }
   const tts = new mod.MsEdgeTTS()
   try {
-    await tts.setMetadata(voice, mod.OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, { wordBoundaryEnabled: true })
+    const voiceLocale = String(voice).match(/^[a-z]{2}-[A-Z]{2}/i)?.[0] || 'en-US'
+    await tts.setMetadata(voice, mod.OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, { voiceLocale, wordBoundaryEnabled: true })
     const rate = speed !== 1 ? { rate: `${speed > 1 ? '+' : '-'}${Math.round(Math.abs(speed - 1) * 100)}%` } : undefined
     const { audioStream, metadataStream } = await tts.toStream(text, rate)
     const chunks = [], meta = []
