@@ -48,6 +48,18 @@ export function checkRepeat(story, built, models, root) {
   const recent = history.slice(-8)
   if (!history.length) return { errors, notes: ['first video in the history'] }
   const key = storyKey(story)
+  const sharedBankPath = path.join(path.dirname(HISTORY), 'style-story-bank.json')
+  let sharedStories
+  try { sharedStories = JSON.parse(fs.readFileSync(sharedBankPath, 'utf8')).stories ?? [] }
+  catch { errors.push('the other Roblox project story bank could not be loaded; refusing to render without cross-project duplicate checks'); sharedStories = [] }
+  const currentText = normalizeStoryText((story.beats ?? []).map((b) => b.line).join(' '))
+  for (const other of sharedStories) {
+    const otherTitle = normalizeStoryText(other.title)
+    const otherText = normalizeStoryText(other.narration)
+    if ((otherTitle && otherTitle === normalizeStoryText(story.title)) || (currentText && otherText && currentText === otherText)) {
+      errors.push(`story "${story.title}" duplicates a story in roblox-style-video: choose a different title and narration`)
+    }
+  }
   for (const h of history) if (h.storyKey === key || normalizeStoryText(h.title) === normalizeStoryText(story.title)) errors.push(`story "${story.title}" has already been used: write a new story with different beats`)
   for (const p of built) for (const h of recent) if (h.places?.some((q) => q.build === p.build && (q.theme ?? null) === (p.theme ?? null) && q.seed === p.seed)) errors.push(`${label(p)} is the same place, theme and seed as "${h.title}": change the seed, the theme or the place`)
   const first = (s, b) => { const p = (s.places ?? [])[0]; return p ? b.find((x) => x.build === p.build) ?? { build: p.build } : b[0] }
