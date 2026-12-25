@@ -5,11 +5,7 @@
  "fps": 30,
  "captions": false,
  "music": "audio/bg.mp3",
- "musicVolume": 0.12,
- "voice": {
-  "provider": "fish",
-  "id": "e0fbbf9e5123434fb77c7a7eeaacb312"
- },
+ "musicVolume": 0.65,
  "keys": [
   "balloon",
   "grape",
@@ -161,8 +157,6 @@
    "seconds": 0.75
   }
  ],
- "sound": {
-  "bed": "none",
-  "music": -14
- }
+ "sound": false,
+ "sfx": false
 }
