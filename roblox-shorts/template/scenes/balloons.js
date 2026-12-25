@@ -78,10 +78,10 @@ export default {
       if (n <= 1) { show(teacher, 200, 0.2, -8, 0, n ? 'happy' : 'smile'); if (n) { laugh(teacher); hop(teacher, 0.3, 12); pop(teacher) } else gest(teacher); cam(n ? [201.6, 4.9, -0.6] : [203, 4.2, 6], [200, n ? 4.3 : 5.0, -8], n ? 42 : 50, n ? 7.6 : null); if (n) grow(S.b3, 201.2, 7.6 + u * 2, -7.4, cl(u / 0.4) * 1.0) }
       else { show(teacher, 200, 6.6, -3, 0, 'happy'); teacher.airborne = true; teacher.pose({ armL: [30 + Math.sin(t * 9) * 30, 50], armR: [30 - Math.sin(t * 9) * 30, 50], legL: [Math.sin(t * 8) * 28], legR: [-Math.sin(t * 8) * 28] }); teacher.root.position.y += Math.sin(t * 3) * 0.2; grow(S.b3, 201.6, 12.6 + Math.sin(t * 3) * 0.2, -3, 1.3)
         show(k2, 197.7, 0.2, 5.6, 180, 'oh'); k2.pose({ head: [-28, 0, 0] }); show(k3, 202.3, 0.2, 5.6, 180, 'oh'); k3.pose({ head: [-28, 0, 0] })
-        if (n === 2) cam([200.5, 2.4, 19], [200, 8.6, -3], 54); else { k2.root.rotation.y = D(-20); k3.root.rotation.y = D(20); k2.pose({ head: [-28, 0, 0], armR: [160, 10] }); k3.pose({ head: [-28, 0, 0], armL: [150 + Math.sin(t * 10) * 12, 10] }); pop(k2); pop(k3); cam([200, 4.6, 12.6], [200, 4.4, 5.6], 40, 7) } }
+        if (n === 2) d.camFree([200.5, 10.5, 17], [200, 8.6, -3], 62); else { k2.root.rotation.y = D(-20); k3.root.rotation.y = D(20); k2.pose({ head: [-28, 0, 0], armR: [160, 10] }); k3.pose({ head: [-28, 0, 0], armL: [150 + Math.sin(t * 10) * 12, 10] }); pop(k2); pop(k3); cam([200, 4.6, 12.6], [200, 4.4, 5.6], 40, 7) } }
     } else if (k === 4) { // So nobody here laughs.
-      const n = cut('laughs'), wz = -6 + raw * 3.6; show(man, -5.5, 0, wz, 0, 'neutral'); show(teacher, 0.2, 0, wz - 3.4, 0, 'neutral'); show(k3, 5.5, 0, wz, 0, 'neutral'); man.walk(t * 9); teacher.walk(t * 9 + 2); k3.walk(t * 9 + 4)
-      if (n === 0) cam([0.2, 3.5, 17], [0.2, 4.6, wz * 0.5], 58); else cam([0.6, 5.1, wz + 5.2], [0.2, 5.0, wz - 3.4], 54, 8.8)
+      const n = cut('laughs'), wz = -6 + raw * 3.6; show(man, -8.5, 0, wz, 0, 'neutral'); show(teacher, 0.2, 0, wz - 3.4, 0, 'neutral'); show(k3, 8.5, 0, wz, 0, 'neutral'); man.walk(t * 9); teacher.walk(t * 9 + 2); k3.walk(t * 9 + 4)
+      if (n === 0) cam([0.2, 4.0, 22], [0.2, 4.6, wz * 0.5], 66); else cam([0.6, 5.1, wz + 7.5], [0.2, 5.0, wz - 3.4], 62, 9.5)
     } else if (k === 5) { // The cinema only shows documentaries.
       const n = cut('documentaries')
       if (n === 0) { show(k2, -204.6, 0.2, 5, 180); show(man, -200, 0.2, 5, 180); show(k3, -195.4, 0.2, 5, 180); cam([-200, 6.2, 17], [-200, 7.4, -11], 52) }
@@ -119,11 +119,11 @@ export default {
       const n = cut('went', 'stuck')
       if (n === 0) { show(pia, 0, 0.2 + Math.abs(Math.sin(t * 12)) * 0.3, 0, 0, 'happy'); pia.airborne = true; laugh(pia, 1.4); pop(pia); grow(S.b2, 0, 5.1 + (0.6 + u * 1.6) * 1.15, 0, 0.6 + u * 1.6); cam([0.8, 3.4, 4.8], [0, 3.6, 0], 40, 5) }
       else if (n === 1) { const up = 3 + u * 16; show(pia, 0, up, -6, Math.sin(t * 3) * 25, 'happy'); pia.airborne = true; laugh(pia); pia.pose({ legL: [Math.sin(t * 11) * 34], legR: [-Math.sin(t * 11) * 34] }); grow(S.b2, 0, up + 6.4, -6, 2.4); cam([2.6, 1.4, 9], [0, up + 2.5, -6], 56) }
-      else { show(pia, 10.5, 56.2, -150, 0, 'scared'); pia.airborne = true; pia.pose({ armL: [0, 70], armR: [0, 70] }); cam([9, 3 + u * 1.5, -84], [10.5, 40, -150], 50); S.look = [9, 0, -100] }
+      else { show(pia, 10.5, 56.2, -150, 0, 'scared'); pia.airborne = true; pia.pose({ armL: [0, 70], armR: [0, 70] }); d.camFree([9, 60, -132], [10.5, 57, -150], 52); S.look = [10.5, 56, -150] }
     } else if (k === 14) { // "Our ladder is 60 feet," the fire chief said.
       const n = cut('60')
       if (n === 0) { show(chief, 0.2, 0, 0, -8, 'frown'); talk(chief); chief.pose({ armL: [150 + Math.sin(t * 8) * 12, 6], armR: [30 + Math.sin(t * 6) * 14, 12], head: [-14 + Math.sin(t * 7) * 4, Math.sin(t * 2.5) * 12, 0] }); pop(chief); show(kid, -3.0, 0, 3.4, 110, 'neutral'); kid.pose({ head: [-16, 0, 0] }); cam([1.6, 5.0, 6.6], [0, 5.0, 0], 42, 6.8) }
-      else { cam([5.5, 2.2, -127], [10.5, 8 + u * 9, -146], 50); S.look = [10, 0, -140]; d.big(60) }
+      else { show(pia, 10.5, 56.2, -150, 0, 'scared'); pia.airborne = true; pia.pose({ armL: [0, 70], armR: [0, 70] }); d.camFree([10.5, 60, -136], [10.5, 57, -150], 54); S.look = [10.5, 56, -150]; d.big(60) }
     } else { // "She's at 200."
       const n = cut('200'); show(pia, 10.5 + Math.sin(t * 20) * 0.04, 56.2, -150, Math.sin(t * 2) * 10, 'scared'); pia.airborne = true; pia.pose({ armL: [Math.sin(t * 13) * 16, 70], armR: [-Math.sin(t * 13) * 16, 70], head: [0, Math.sin(t * 5) * 24, 0] })
       if (n === 0) { cam([7, 1.2, -128], [10.5, 20 + u * 26, -150], 60); S.look = [10, 0, -140] }
