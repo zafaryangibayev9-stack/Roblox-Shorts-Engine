@@ -36,6 +36,9 @@ jobs:
       - name: Generate US English narrator voice
         run: node voice.mjs make --provider free --voice en-US-AnaNeural --speed 1.04
 
+      - name: Load the other project's story bank
+        run: curl -fsSL https://raw.githubusercontent.com/zafaryangibayev9-stack/roblox-style-video/main/stories/story_bank.json -o ../style-story-bank.json
+
       - name: Check story and render MP4
         env:
           FK_GL: software
