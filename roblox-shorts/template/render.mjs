@@ -139,12 +139,20 @@ if (cmd === 'preview') {
     // 1. the sound under the picture: the soundtrack made in code (voice + score or the person's music), or the voice and music as they are
     let base = null
     if (!silent) {
-      try { base = await (await import('./audio/soundtrack.mjs')).soundtrack(ROOT, story) } catch (e) { console.error('soundtrack failed, using the voice alone:', e.message) }
-      if (!base && (voice || music)) {
-        const mv = story.musicVolume ?? (voice ? 0.15 : 0.8), b = path.join(ROOT, 'out', 'base.wav'), a = []
-        if (voice) a.push('-i', voice); if (music) a.push('-stream_loop', '-1', '-i', music)
-        const f = voice && music ? `[1:a]volume=${mv}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]` : voice ? '[0:a]anull[a]' : `[0:a]volume=${mv}[a]`
-        if (spawnSync(FF, ['-v', 'error', '-y', ...a, '-filter_complex', f, '-map', '[a]', '-t', until.toFixed(3), b]).status === 0) base = b
+      // Music-only mode: loop the project's background track; do not generate speech, score, ambience or SFX.
+      if (!voice && music) {
+        const b = path.join(ROOT, 'out', 'base.wav'), mv = story.musicVolume ?? 0.65
+        const fadeStart = Math.max(0, until - 1.5)
+        const af = `volume=${mv},afade=t=in:st=0:d=0.5,afade=t=out:st=${fadeStart.toFixed(3)}:d=1.5`
+        if (spawnSync(FF, ['-v', 'error', '-y', '-stream_loop', '-1', '-i', music, '-t', until.toFixed(3), '-af', af, '-ar', '44100', '-ac', '2', '-c:a', 'pcm_s16le', b]).status === 0) base = b
+      } else {
+        try { base = await (await import('./audio/soundtrack.mjs')).soundtrack(ROOT, story) } catch (e) { console.error('soundtrack failed, using the voice alone:', e.message) }
+        if (!base && (voice || music)) {
+          const mv = story.musicVolume ?? (voice ? 0.15 : 0.8), b = path.join(ROOT, 'out', 'base.wav'), a = []
+          if (voice) a.push('-i', voice); if (music) a.push('-stream_loop', '-1', '-i', music)
+          const f = voice && music ? `[1:a]volume=${mv}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]` : voice ? '[0:a]anull[a]' : `[0:a]volume=${mv}[a]`
+          if (spawnSync(FF, ['-v', 'error', '-y', ...a, '-filter_complex', f, '-map', '[a]', '-t', until.toFixed(3), b]).status === 0) base = b
+        }
       }
     }
     // 2. the picture, rendered silent; the directing helpers log what appears on screen as it goes (for the sound effects)
