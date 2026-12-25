@@ -33,9 +33,6 @@ jobs:
           npm install --no-fund --no-audit
           npx puppeteer browsers install chrome
 
-      - name: Generate free English voice
-        run: node voice.mjs make --provider free
-
       - name: Check story and render MP4
         env:
           FK_GL: software
