@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: rblox-shorts-render
@@ -39,9 +39,23 @@ jobs:
       - name: Check story and render MP4
         env:
           FK_GL: software
+          FK_HISTORY: ${{ github.workspace }}/roblox-shorts/history.json
         run: |
           node render.mjs check
           node render.mjs video --res 720
+
+      - name: Save anti-repeat history
+        if: success()
+        run: |
+          git -C "$GITHUB_WORKSPACE" config user.name "github-actions[bot]"
+          git -C "$GITHUB_WORKSPACE" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$GITHUB_WORKSPACE" add roblox-shorts/history.json
+          if git -C "$GITHUB_WORKSPACE" diff --cached --quiet; then
+            echo "Anti-repeat history unchanged."
+          else
+            git -C "$GITHUB_WORKSPACE" commit -m "Save Roblox Shorts anti-repeat history"
+            git -C "$GITHUB_WORKSPACE" push
+          fi
 
       - name: Upload rendered video and project outputs
         if: always()
