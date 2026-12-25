@@ -42,7 +42,7 @@ const isExample = (story) => story.example && (story.beats ?? []).every((b) => b
 export function checkRepeat(story, built, models, root) {
   const errors = [], notes = []
   if (isExample(story)) return { errors, notes: ['the shipped example: history not checked'] }
-  const recent = readHistory().filter((h) => h.project !== root).slice(-8)
+  const recent = readHistory().slice(-8)
   if (!recent.length) return { errors, notes: ['first video in the history'] }
   for (const p of built) for (const h of recent) if (h.places?.some((q) => q.build === p.build && (q.theme ?? null) === (p.theme ?? null) && q.seed === p.seed)) errors.push(`${label(p)} is the same place, theme and seed as "${h.title}": change the seed, the theme or the place`)
   const first = (s, b) => { const p = (s.places ?? [])[0]; return p ? b.find((x) => x.build === p.build) ?? { build: p.build } : b[0] }
@@ -56,7 +56,7 @@ export function checkRepeat(story, built, models, root) {
 
 export function addHistory(story, built, models, root) {
   if (isExample(story)) return
-  const all = readHistory().filter((h) => h.project !== root)
+  const all = readHistory()
   const first = (story.places ?? [])[0], open = first ? built.find((x) => x.build === first.build) ?? { build: first.build } : built[0]
   all.push({ at: new Date().toISOString(), title: story.title ?? path.basename(root), project: root, open: open ? { build: open.build, theme: open.theme ?? null, seed: open.seed ?? null } : null, places: built.map((p) => ({ build: p.build, theme: p.theme ?? null, seed: p.seed ?? null })), models })
   fs.mkdirSync(path.dirname(HISTORY), { recursive: true }); fs.writeFileSync(HISTORY, JSON.stringify(all.slice(-50), null, 1))
