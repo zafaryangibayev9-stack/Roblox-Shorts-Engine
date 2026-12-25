@@ -57,7 +57,7 @@ if (cmd === 'preview') {
   let browser, lastErr, softGL = false
   for (const gl of order) {
     try {
-      browser = await puppeteer.launch({ headless: true, protocolTimeout: 600000, args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-gpu', `--use-angle=${gl}`, ...(gl === SOFT ? ['--enable-unsafe-swiftshader'] : []), '--autoplay-policy=no-user-gesture-required'] })
+      browser = await puppeteer.launch({ headless: true, protocolTimeout: 600000, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-gpu', `--use-angle=${gl}`, ...(gl === SOFT ? ['--enable-unsafe-swiftshader'] : []), '--autoplay-policy=no-user-gesture-required'] })
       const probe = await browser.newPage()
       const name = await probe.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const x = g.getExtension('WEBGL_debug_renderer_info'); return String(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)) })
       await probe.close()
