@@ -1,0 +1,55 @@
+name: RBlox Shorts - Render Video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rblox-shorts-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: roblox-shorts/template
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: roblox-shorts/template/package.json
+
+      - name: Install engine and browser
+        run: |
+          npm install --no-fund --no-audit
+          npx puppeteer browsers install chrome
+
+      - name: Generate free English voice
+        run: node voice.mjs make --provider free
+
+      - name: Check story and render MP4
+        env:
+          FK_GL: software
+        run: |
+          node render.mjs check
+          node render.mjs video --res 720
+
+      - name: Upload rendered video and project outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rblox-shorts-video
+          path: |
+            roblox-shorts/template/out/
+            roblox-shorts/template/stills/
+          if-no-files-found: warn
+          retention-days: 7
